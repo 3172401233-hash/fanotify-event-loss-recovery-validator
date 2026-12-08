@@ -1,0 +1,14 @@
+{
+  "name": "fanotify-event-loss-recovery-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fanotify/inotify event-loss recovery engine, deduplicating rescan coordinator and real-file SLA stress validator",
+  "scripts": {
+    "test": "node --test",
+    "stress": "UV_THREADPOOL_SIZE=16 node --expose-gc scripts/sla-stress.mjs",
+    "bench": "node --expose-gc scripts/benchmark-validator.mjs",
+    "stress:quick": "STRESS_DURATION_MS=4000 STRESS_RESTART_AT_MS=2500 STRESS_STORM_AT_MS=1000 STRESS_STORM_MS=600 STRESS_DIRS_PER_MARK=8 STRESS_FILES_PER_DIR=8 STRESS_WORKERS=2 STRESS_HIGH_RISK_PER_WORKER=4 STRESS_EXTERNAL_TARGETS=2 STRESS_RECOVERY_INTERVAL_MS=1000 node scripts/sla-stress.mjs",
+    "naive": "node scripts/naive-scan.mjs"
+  }
+}
